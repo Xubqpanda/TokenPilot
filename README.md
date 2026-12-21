@@ -28,6 +28,28 @@ Each benchmark has the same two method families and two session modes:
 | `isolated` | Each task starts from a fresh session |
 | `continuous` | Tasks run through a shared continuing session |
 
+## Data and TokenPilot Results
+
+Benchmark assets and TokenPilot experiment records are available on Google Drive:
+
+- [Shared folder](https://drive.google.com/drive/folders/1AeMW693aMhyBKscUDbaxnrXfvE8aSBXg)
+- [Benchmark data](https://drive.google.com/drive/folders/1UvKMp4QwdLg2Ge4Me83tYAQ8FKs_P2zZ)
+- [TokenPilot results](https://drive.google.com/drive/folders/1xKAidAzAEp30vtO3CvaH8hV2PqaiYfSR)
+
+The results folder contains TokenPilot records for PinchBench and Claw-Eval under both `isolated` and `continuous` modes:
+
+```text
+result/
+├── claw-eval/
+│   ├── isolated/tokenpilot/
+│   └── continuous/tokenpilot/
+└── pinchbench/
+    ├── isolated/tokenpilot/
+    └── continuous/tokenpilot/
+```
+
+The JSON files contain per-task results and recorded usage; transcript and call-level fields vary by file. See the benchmark READMEs below for setup and execution instructions.
+
 ## Development Setup
 
 The current development workflow uses a local LightRSI checkout rather than an npm package. Set the runtime explicitly:

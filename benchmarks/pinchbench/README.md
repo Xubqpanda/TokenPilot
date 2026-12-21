@@ -52,6 +52,12 @@ Before running a fresh machine:
 1. copy `assets/` into `dataset/assets/`
 2. run the official baseline or method command
 
+## TokenPilot Results
+
+Download the [PinchBench TokenPilot experiment records](https://drive.google.com/drive/folders/11hrLzrreLnBFLz5bttx11lGUcO39QkLc) from Google Drive. The folder contains `isolated/tokenpilot/` and `continuous/tokenpilot/` records with per-task results, recorded usage, transcripts, and LLM-call records.
+
+The [shared folder](https://drive.google.com/drive/folders/1AeMW693aMhyBKscUDbaxnrXfvE8aSBXg) provides separate `data/` and `result/` directories.
+
 ## Official runners
 
 The recommended public runner surface is intentionally small:

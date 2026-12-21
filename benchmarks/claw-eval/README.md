@@ -65,6 +65,12 @@ When you prepare a fresh machine:
 1. copy `general/` into `dataset/general/`
 2. copy `tasks/` under `dataset/tasks/`
 
+## TokenPilot Results
+
+Download the [Claw-Eval TokenPilot experiment records](https://drive.google.com/drive/folders/1694iNhrAzc8JtWTiUUALXsopZ8s6suCS) from Google Drive. The folder contains `isolated/tokenpilot/` and `continuous/tokenpilot/` records, including per-task results and recorded usage. Transcript fields vary by file.
+
+The [shared folder](https://drive.google.com/drive/folders/1AeMW693aMhyBKscUDbaxnrXfvE8aSBXg) provides separate `data/` and `result/` directories.
+
 ## Official runners
 
 The recommended public runner surface is intentionally small:
