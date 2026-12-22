@@ -50,6 +50,34 @@ result/
 
 The JSON files contain per-task results and recorded usage; transcript and call-level fields vary by file. See the benchmark READMEs below for setup and execution instructions.
 
+## Resource Usage Correction
+
+We identified an aggregation error in the PinchBench isolated results.
+The recorded cost is corrected from $3.22 to $3.69.
+
+For Claw-Eval continuous, eight tasks lack raw transcripts.
+Excluding these tasks, the verifiable subset costs $10.24; the paper reports $10.58 for all tasks.
+
+For Claw-Eval isolated, output usage is corrected from 0.239M to 0.238M; the cost remains $2.27.
+
+Please use the following resource statistics instead of the corresponding paper entries.
+Missing records are excluded, not treated as zero consumption.
+Original logs are retained unchanged.
+
+### Updated TokenPilot Resource Statistics
+
+Tokens are reported in millions.
+Costs use the paper's pricing.
+
+| Benchmark | Mode | Cache Hit (M) | Cache Miss (M) | Output (M) | Cost ($) | Coverage |
+|---|---|---:|---:|---:|---:|---|
+| PinchBench | Isolated | 11.635 | 2.089 | 0.278 | 3.69 | Available usage; incomplete |
+| PinchBench | Continuous | 8.551 | 1.549 | 0.219 | 2.79 | Recorded usage |
+| Claw-Eval | Isolated | 4.436 | 1.154 | 0.238 | 2.27 | 161 tasks |
+| Claw-Eval | Continuous | 19.620 | 9.749 | 0.323 | 10.24 | 153/161 tasks |
+
+Incomplete coverage figures are not full-run costs and should not be directly compared with full-coverage results.
+
 ## Development Setup
 
 The current development workflow uses a local LightRSI checkout rather than an npm package. Set the runtime explicitly:
