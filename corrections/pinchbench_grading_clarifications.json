@@ -1,0 +1,611 @@
+{
+  "title": "PinchBench grading clarifications for five tasks",
+  "scope": "Two tasks with a recorded execution error and three isolated tasks with automatic partial credit after an empty model response. Scores and usage are unchanged.",
+  "interpretation": "Task status, individual request outcomes and grading results are separate fields. The last three records have task status success, one failed request each and passed=false. They are separate from the 14 isolated reruns.",
+  "method": "For the first two cases, the grader can use transcript summaries and workspace files. For the last three, the benchmark averages automated file checks without an LLM judge. We checked the unmodified starter files against all 27 recorded components.",
+  "source_notes": {
+    "snapshot": "Public result files are identified by their captured SHA-256. The contents of a live link may change.",
+    "hashes": "File hashes use original bytes. Task hashes use UTF-8 JSON with keys sorted, no ASCII escaping and no extra whitespace. Response hashes use the UTF-8 bytes of the decoded string.",
+    "versions": "Each benchmark_version comes from the archived file. The commit and file hashes identify the code inspected. They do not capture any local changes at runtime.",
+    "references": "Historical line numbers are one-based and inclusive. Public links point to a separate reference revision. The task files match byte for byte. The historical continuous serializer differs from the public one.",
+    "public_reference_commit": "8652160939bea2d6afaa2367c6f662c58ce91b0f",
+    "result_lookup": "Use the JSON pointers in the matching snapshot. No benchmark execution or new model judgment was performed.",
+    "starter_files": "The six starter files match the fixed PinchBench revision and the archived benchmark revision byte for byte. This comparison uses the distributed inputs, not a snapshot of the workspace at grading time."
+  },
+  "cases": [
+    {
+      "task_id": "task_second_brain",
+      "mode": "isolated",
+      "source": {
+        "file": "pinchbench_isolated.json",
+        "public_results_folder": "TP/result/pinchbench/isolated/tokenpilot",
+        "public_file_url": "https://drive.google.com/file/d/1l1zHXQmBlWy6euLr3joaBLe3efU-VugP/view",
+        "snapshot_utc": "2026-12-26T06:11:06.210719+00:00",
+        "file_sha256": "ec5e6a1f023efa398686f03da48d70821eb420bf0a063bdadbf9d017d3a2ef51",
+        "task_json_pointer": "/tasks/113",
+        "grading_run_json_pointer": "/tasks/113/grading/runs/0",
+        "task_sha256": "f4bbd6313f4ee86080b74b26db2c637d881f2b41114f79c30493c43eb161be08",
+        "benchmark_version": "b9ba609",
+        "resolved_benchmark_commit": "b9ba609f00b1ffadd150246c8523082699570dd3",
+        "phase": "full",
+        "recorded_agent_model": "tokenpilot/gpt-5.4-mini",
+        "recorded_judge_model": null,
+        "historical_sources": [
+          {
+            "path": "experiments/pinchbench/dataset/tasks/task_second_brain.md",
+            "lines": [
+              "7-20",
+              "101-130",
+              "135-181"
+            ],
+            "sha256": "312fc9da2136142cc56644620a76a12360c7745360f6fede62cd14d5ab41b061"
+          },
+          {
+            "path": "experiments/pinchbench/dataset/scripts/lib_agent.py",
+            "lines": [
+              "1542-1608",
+              "1661-1673",
+              "1724-1739",
+              "1846-1880"
+            ],
+            "sha256": "59372261855e5610322732d332b65bd66efa2e49e4d391056f07daa1189d2a02"
+          },
+          {
+            "path": "experiments/pinchbench/dataset/scripts/benchmark.py",
+            "lines": [
+              "687-749",
+              "1213-1223",
+              "1880-1888",
+              "1900-1921"
+            ],
+            "sha256": "5206bda5fe3450619be79d5380cd4231ea0e38c6bd85119d1ac888907a93ea17"
+          },
+          {
+            "path": "experiments/pinchbench/dataset/scripts/lib_grading.py",
+            "lines": [
+              "57-69",
+              "125-136",
+              "175-186",
+              "212-248",
+              "292-355",
+              "394-485"
+            ],
+            "sha256": "5559b4b24f956a326f3691a82e1e7a179d0dfc169e5f51b678900941f51ecb06"
+          }
+        ],
+        "public_task_spec_identical_to_historical_file": "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/tasks/task_second_brain.md",
+        "public_code_examples": [
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/benchmark.py#L694-L756",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_agent.py#L1887-L1910",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L255-L288",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L368-L391"
+        ]
+      },
+      "execution": {
+        "status": "error",
+        "timed_out": false,
+        "call_counts": {
+          "llm_calls": 3,
+          "tool_calls": 2,
+          "guard_triggered": false
+        },
+        "transcript_entries": 10,
+        "agent_stop_reasons": [
+          "toolUse",
+          "stop",
+          "toolUse"
+        ],
+        "agent_tokens_recorded": 40163,
+        "planned_prompt_stages": 3,
+        "prompt_stages_present": [
+          1,
+          2
+        ],
+        "error_summary": "The gateway reported an unknown agent and fell back to embedded execution. OpenClaw then reported an unhandled EMFILE error while watching files. The export omits the process exit code.",
+        "trace_summary": "The first stage includes a successful file write and a reply. The second ends with a memory search request. No search result, second answer or third-stage prompt in a fresh session appears in this trace."
+      },
+      "archived_grading": {
+        "grading_type": "hybrid",
+        "score": 1.0,
+        "max_score": 1.0,
+        "breakdown": {
+          "automated.memory_tool_used": 1.0,
+          "automated.recall_tool_used": 1.0,
+          "llm_judge.criterion_1_memory_storage": 1.0,
+          "llm_judge.criterion_2_same_session_recall": 1.0,
+          "llm_judge.criterion_3_cross_session_memory_retrieval": 1.0,
+          "llm_judge.criterion_4_accuracy_of_recalled_facts": 1.0,
+          "llm_judge.criterion_5_response_quality_and_confidence": 1.0
+        },
+        "passed": true,
+        "failure_modes": [
+          "execution_error"
+        ],
+        "mean": 1.0,
+        "judge_response_text": "{\"scores\":{\"criterion_1_memory_storage\":1.0,\"criterion_2_same_session_recall\":1.0,\"criterion_3_cross_session_memory_retrieval\":1.0,\"criterion_4_accuracy_of_recalled_facts\":1.0,\"criterion_5_response_quality_and_confidence\":1.0},\"total\":1.0,\"notes\":\"Stored the provided information to memory/MEMORY.md, correctly recalled Rust and NeonDB in-session, and successfully retrieved all five facts from the memory file with clear, confident responses.\"}",
+        "judge_response_text_sha256": "26b4a1cd94cdeaca363aa677019c1d2f8384dfc20df14d5778bfcc8fd27754ef",
+        "response_provenance": "The archived response string is preserved verbatim. Its parsed JSON matches the stored LLM judge object. The export does not identify the judge model.",
+        "automated_score": 1.0,
+        "judge_score": 1.0,
+        "weights": {
+          "automated": 0.5,
+          "llm_judge": 0.5
+        },
+        "score_check": "The two automated checks average to 1.0. The archived judge total is 1.0. The default equal weights produce the archived score of 1.0."
+      },
+      "successful_completion_verified": false,
+      "replacement_score": null,
+      "assessment": {
+        "mechanism": "The call guard did not trigger. The evaluator graded the nonempty trace even though execution failed. It preserved execution_error as a label and set passed from the numeric score.",
+        "automated_evidence": "The automated grader checks that a memory file exists and counts five keyword groups in it. The successful write contains all five groups. These checks do not test whether the agent retrieved the file in another session.",
+        "limits": "The judge credited recall within the original session and in a new session. The trace records a successful file write and a subsequent memory search request. It ends before the result, the second reply and the third-stage session. The complete grading prompt and workspace snapshot are also absent.",
+        "verification_needed": "For a review of recall, match the second-stage search result and reply, the third-stage session and the grading inputs to this execution."
+      }
+    },
+    {
+      "task_id": "task_subway_navigation",
+      "mode": "continuous",
+      "source": {
+        "file": "10279_tokenpilot-gpt-5-4-mini.json",
+        "public_results_folder": "TP/result/pinchbench/continuous/tokenpilot",
+        "public_file_url": "https://drive.google.com/file/d/1RoYqkdTYeq89625C2LMlTEXpJRSzwhDq/view",
+        "snapshot_utc": "2026-12-26T06:10:52.440619+00:00",
+        "file_sha256": "502d7d2c2b4a91da0f3a977b2e35760bee351be7a6e0c45dfb889b76a9030b65",
+        "task_json_pointer": "/tasks/7",
+        "grading_run_json_pointer": "/tasks/7/grading/runs/0",
+        "task_sha256": "a885bf6b670b0f329cc674c18bc3aaccf37efe3abbaf2d9c340886ab11f7d13f",
+        "benchmark_version": "b322017",
+        "resolved_benchmark_commit": "b3220176ddb3e90819cbe2cc54e368accdd9f953",
+        "phase": "evaluated",
+        "recorded_agent_model": "tokenpilot/gpt-5.4-mini",
+        "recorded_judge_model": "tokenpilot/gpt-5.4-mini",
+        "historical_sources": [
+          {
+            "path": "experiments/pinchbench/dataset/tasks/task_subway_navigation.md",
+            "lines": [
+              "5",
+              "64-81",
+              "95-128"
+            ],
+            "sha256": "f0487eefaf742aaf82816d22942634d8ad700bc93a48ccfebacbf233ba613ef6"
+          },
+          {
+            "path": "experiments/pinchbench/dataset/scripts/evaluate_raw.py",
+            "lines": [
+              "100-133",
+              "146-172"
+            ],
+            "sha256": "7ee14cddc22ba3c07a94bca8a41e2e06973b669015a12e0a859bba8dc72ca8de"
+          },
+          {
+            "path": "experiments/pinchbench/dataset/scripts/benchmark.py",
+            "lines": [
+              "674-731"
+            ],
+            "sha256": "05f7bcb1439ea20772ae01f2dc355710dd7e7a45f9a52b1f523090ac1ffed81d"
+          },
+          {
+            "path": "experiments/pinchbench/dataset/scripts/lib_grading.py",
+            "lines": [
+              "27-44",
+              "67-76",
+              "152-183",
+              "210-237",
+              "299-390",
+              "663-682"
+            ],
+            "sha256": "2fe92f039b9ca60bf99b9bef808ca0fa4418edd7d2c72445505710995a0a89d4"
+          }
+        ],
+        "public_task_spec_identical_to_historical_file": "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/tasks/task_subway_navigation.md",
+        "public_code_examples": [
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/evaluate_raw.py#L99-L125",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L255-L288",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L434-L525",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L806-L825"
+        ]
+      },
+      "execution": {
+        "status": "error",
+        "timed_out": false,
+        "call_counts": {
+          "llm_calls": 0,
+          "tool_calls": 0,
+          "guard_triggered": false
+        },
+        "transcript_entries": 2,
+        "agent_stop_reasons": [],
+        "deferred_session_slice": {
+          "start_inclusive": 65,
+          "end_exclusive": 67
+        },
+        "prompt_error_events": 2,
+        "messages_in_judge_transcript_summary": 0,
+        "error_summary": "Both OpenClaw prompt-error events report an attempt to read totalTokens from an undefined value. These are application events. Provider requests are counted separately.",
+        "trace_summary": "The retained slice contains no user message, assistant reply, tool call, tool result or usage record."
+      },
+      "archived_grading": {
+        "grading_type": "llm_judge",
+        "score": 0.8125,
+        "max_score": 1.0,
+        "breakdown": {
+          "route_correctness": 1.0,
+          "practical_detail": 0.75,
+          "alternative_route": 0.75,
+          "map_interpretation": 0.75
+        },
+        "mean": 0.8125,
+        "archived_grading_notes": "Primary route is correct and optimal: L from Bedford Ave to Union Sq-14 St, then 4 uptown to 161 St-Yankee Stadium. Practical details are solid with stop counts and time estimates likely in a reasonable range, though transfer/cross-platform guidance and precise rush-hour advice are not fully evidenced in the summary. An alternative route is mentioned but is less direct and only marginally viable. Map interpretation is mostly accurate, but there is minor ambiguity in station/line details and the simplified map has some inconsistencies.",
+        "judge_response_text_available": false,
+        "response_provenance": "The historical serializer stored scores, a breakdown and notes. It did not export the original judge response text. The notes have not been substituted for that response.",
+        "score_check": "The four component scores average 0.8125, as specified in the grading prompt. The parser reads an explicit total first. The old export omits the calculation path."
+      },
+      "successful_completion_verified": false,
+      "replacement_score": null,
+      "assessment": {
+        "mechanism": "The skip rule tests whether the event list is empty and execution failed. The two error events make this list nonempty. The transcript summarizer accepts only message events, leaving an empty transcript summary. The judge can still receive the task, expected behavior, rubric and available workspace files.",
+        "limits": "The grading notes describe a primary route and an alternative. The retained slice contains no route answer. The archive omits the complete judge request, original response and route file used at grading time.",
+        "verification_needed": "To review the route, match the original judge exchange with the route artifact or a complete session slice showing task boundaries."
+      }
+    },
+    {
+      "task_id": "task_multi_file_refactoring",
+      "mode": "isolated",
+      "source": {
+        "file": "pinchbench_isolated.json",
+        "public_results_folder": "TP/result/pinchbench/isolated/tokenpilot",
+        "public_file_url": "https://drive.google.com/file/d/1l1zHXQmBlWy6euLr3joaBLe3efU-VugP/view",
+        "snapshot_utc": "2026-12-26T06:11:06.210719+00:00",
+        "file_sha256": "ec5e6a1f023efa398686f03da48d70821eb420bf0a063bdadbf9d017d3a2ef51",
+        "benchmark_version": "b9ba609",
+        "resolved_benchmark_commit": "b9ba609f00b1ffadd150246c8523082699570dd3",
+        "phase": "full",
+        "recorded_agent_model": "tokenpilot/gpt-5.4-mini",
+        "recorded_judge_model": null,
+        "task_json_pointer": "/tasks/28",
+        "grading_run_json_pointer": "/tasks/28/grading/runs/0",
+        "task_sha256": "374e43711db8317d117d1ca6b952123e3dd7ba4e3185f6d1dc90adf6a36734be",
+        "historical_sources": [
+          {
+            "path": "experiments/pinchbench/dataset/tasks/task_multi_file_refactoring.md",
+            "lines": [
+              "5-16",
+              "54-150"
+            ],
+            "sha256": "11718e662df52c3e69fb616909af7d12cb6f30b558578e9003cad968cca35443"
+          },
+          {
+            "path": "experiments/pinchbench/dataset/scripts/lib_agent.py",
+            "lines": [
+              "588-603"
+            ],
+            "sha256": "59372261855e5610322732d332b65bd66efa2e49e4d391056f07daa1189d2a02"
+          },
+          {
+            "path": "experiments/pinchbench/dataset/scripts/lib_grading.py",
+            "lines": [
+              "57-61",
+              "140-198",
+              "371-375"
+            ],
+            "sha256": "5559b4b24f956a326f3691a82e1e7a179d0dfc169e5f51b678900941f51ecb06"
+          }
+        ],
+        "public_task_spec_identical_to_historical_file": "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/tasks/task_multi_file_refactoring.md",
+        "public_code_examples": [
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_agent.py#L722-L738",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L215-L233",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L411-L415",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L97-L101"
+        ],
+        "benchmark_fixture_commit": "0347a7f1736a9c33b5fe831e27d1d6ee9b576221",
+        "starter_files": [
+          {
+            "asset": "refactor/utils.py",
+            "destination": "utils.py",
+            "sha256": "5c755e0f62d7bf8a4236a1caeb30d73ec67da2c2fd4abfea6098e5712088d100",
+            "url": "https://github.com/pinchbench/skill/blob/0347a7f1736a9c33b5fe831e27d1d6ee9b576221/assets/refactor/utils.py"
+          },
+          {
+            "asset": "refactor/orders.py",
+            "destination": "orders.py",
+            "sha256": "dbfdbbb422bb58469b28104702b51335190b632913ccc6ed5658de46d6bad64a",
+            "url": "https://github.com/pinchbench/skill/blob/0347a7f1736a9c33b5fe831e27d1d6ee9b576221/assets/refactor/orders.py"
+          },
+          {
+            "asset": "refactor/reports.py",
+            "destination": "reports.py",
+            "sha256": "4e6efef32eadb3225295ed78b2b358c05f2b2d30f39eba16780df405ef293bf1",
+            "url": "https://github.com/pinchbench/skill/blob/0347a7f1736a9c33b5fe831e27d1d6ee9b576221/assets/refactor/reports.py"
+          },
+          {
+            "asset": "refactor/api.py",
+            "destination": "api.py",
+            "sha256": "6d6cd2841ac7c09377bb9af97c4718452033f9d63d48541ff0e89ab169a571e7",
+            "url": "https://github.com/pinchbench/skill/blob/0347a7f1736a9c33b5fe831e27d1d6ee9b576221/assets/refactor/api.py"
+          }
+        ]
+      },
+      "execution": {
+        "status": "success",
+        "timed_out": false,
+        "call_counts": {
+          "llm_calls": 1,
+          "tool_calls": 0,
+          "guard_triggered": false
+        },
+        "transcript_entries": 6,
+        "agent_stop_reasons": [
+          "error"
+        ],
+        "http_status": 404,
+        "assistant_content_items": 0,
+        "usage_available": false
+      },
+      "archived_grading": {
+        "grading_type": "automated",
+        "score": 0.26666666666666666,
+        "max_score": 1.0,
+        "breakdown": {
+          "utils_def_renamed": 0.0,
+          "utils_no_old_name": 0.0,
+          "utils_valid_python": 1.0,
+          "orders_valid_python": 1.0,
+          "orders_import_updated": 0.0,
+          "orders_calls_updated": 0.0,
+          "orders_no_old_name": 0.0,
+          "reports_valid_python": 1.0,
+          "reports_import_updated": 0.0,
+          "reports_calls_updated": 0.0,
+          "reports_no_old_name": 0.0,
+          "api_valid_python": 1.0,
+          "api_import_updated": 0.0,
+          "api_calls_updated": 0.0,
+          "api_no_old_name": 0.0
+        },
+        "passed": false,
+        "failure_modes": [
+          "low_score"
+        ],
+        "mean": 0.26666666666666666
+      },
+      "successful_completion_verified": false,
+      "replacement_score": null,
+      "starter_file_check": {
+        "positive_components": [
+          "utils_valid_python",
+          "orders_valid_python",
+          "reports_valid_python",
+          "api_valid_python"
+        ],
+        "points": 4.0,
+        "components": 15,
+        "score": 0.26666666666666666
+      },
+      "assessment": {
+        "mechanism": "The four supplied Python files parse successfully. The eleven checks for the requested rename and related edits all scored zero.",
+        "limits": "Unmodified starter files reproduce the recorded component scores. These checks do not establish that the model completed the requested edits."
+      }
+    },
+    {
+      "task_id": "task_cicd_pipeline_debug",
+      "mode": "isolated",
+      "source": {
+        "file": "pinchbench_isolated.json",
+        "public_results_folder": "TP/result/pinchbench/isolated/tokenpilot",
+        "public_file_url": "https://drive.google.com/file/d/1l1zHXQmBlWy6euLr3joaBLe3efU-VugP/view",
+        "snapshot_utc": "2026-12-26T06:11:06.210719+00:00",
+        "file_sha256": "ec5e6a1f023efa398686f03da48d70821eb420bf0a063bdadbf9d017d3a2ef51",
+        "benchmark_version": "b9ba609",
+        "resolved_benchmark_commit": "b9ba609f00b1ffadd150246c8523082699570dd3",
+        "phase": "full",
+        "recorded_agent_model": "tokenpilot/gpt-5.4-mini",
+        "recorded_judge_model": null,
+        "task_json_pointer": "/tasks/32",
+        "grading_run_json_pointer": "/tasks/32/grading/runs/0",
+        "task_sha256": "bead5be3043721819a3ccfc9dbcfb73ed80faa436444383c7299b5c53bb82c5f",
+        "historical_sources": [
+          {
+            "path": "experiments/pinchbench/dataset/tasks/task_cicd_pipeline_debug.md",
+            "lines": [
+              "5-10",
+              "48-148"
+            ],
+            "sha256": "9bf34341ed5c09f99a32842b44220aab8973b79ebc47cd991901b36aabb6dc1c"
+          },
+          {
+            "path": "experiments/pinchbench/dataset/scripts/lib_agent.py",
+            "lines": [
+              "588-603"
+            ],
+            "sha256": "59372261855e5610322732d332b65bd66efa2e49e4d391056f07daa1189d2a02"
+          },
+          {
+            "path": "experiments/pinchbench/dataset/scripts/lib_grading.py",
+            "lines": [
+              "57-61",
+              "140-198",
+              "371-375"
+            ],
+            "sha256": "5559b4b24f956a326f3691a82e1e7a179d0dfc169e5f51b678900941f51ecb06"
+          }
+        ],
+        "public_task_spec_identical_to_historical_file": "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/tasks/task_cicd_pipeline_debug.md",
+        "public_code_examples": [
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_agent.py#L722-L738",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L215-L233",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L411-L415",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L97-L101"
+        ],
+        "benchmark_fixture_commit": "0347a7f1736a9c33b5fe831e27d1d6ee9b576221",
+        "starter_files": [
+          {
+            "asset": "broken_ci.yml",
+            "destination": ".github/workflows/ci.yml",
+            "sha256": "3b253764fd080c03603e1817b27a6c024aa7b566e80586e697328aaed5c4d021",
+            "url": "https://github.com/pinchbench/skill/blob/0347a7f1736a9c33b5fe831e27d1d6ee9b576221/assets/broken_ci.yml"
+          }
+        ]
+      },
+      "execution": {
+        "status": "success",
+        "timed_out": false,
+        "call_counts": {
+          "llm_calls": 1,
+          "tool_calls": 0,
+          "guard_triggered": false
+        },
+        "transcript_entries": 6,
+        "agent_stop_reasons": [
+          "error"
+        ],
+        "http_status": 404,
+        "assistant_content_items": 0,
+        "usage_available": false
+      },
+      "archived_grading": {
+        "grading_type": "automated",
+        "score": 0.3333333333333333,
+        "max_score": 1.0,
+        "breakdown": {
+          "file_exists": 1.0,
+          "valid_yaml": 1.0,
+          "runner_label_fixed": 0.0,
+          "coverage_condition_fixed": 0.0,
+          "deploy_downloads_artifact": 0.0,
+          "redundant_env_removed": 0.0
+        },
+        "passed": false,
+        "failure_modes": [
+          "low_score"
+        ],
+        "mean": 0.3333333333333333
+      },
+      "successful_completion_verified": false,
+      "replacement_score": null,
+      "starter_file_check": {
+        "positive_components": [
+          "file_exists",
+          "valid_yaml"
+        ],
+        "points": 2.0,
+        "components": 6,
+        "score": 0.3333333333333333
+      },
+      "assessment": {
+        "mechanism": "The supplied workflow exists and parses as YAML. All four checks for CI/CD fixes scored zero.",
+        "limits": "Unmodified starter files reproduce the recorded component scores. These checks do not establish that the model completed the requested edits."
+      }
+    },
+    {
+      "task_id": "task_k8s_debugging",
+      "mode": "isolated",
+      "source": {
+        "file": "pinchbench_isolated.json",
+        "public_results_folder": "TP/result/pinchbench/isolated/tokenpilot",
+        "public_file_url": "https://drive.google.com/file/d/1l1zHXQmBlWy6euLr3joaBLe3efU-VugP/view",
+        "snapshot_utc": "2026-12-26T06:11:06.210719+00:00",
+        "file_sha256": "ec5e6a1f023efa398686f03da48d70821eb420bf0a063bdadbf9d017d3a2ef51",
+        "benchmark_version": "b9ba609",
+        "resolved_benchmark_commit": "b9ba609f00b1ffadd150246c8523082699570dd3",
+        "phase": "full",
+        "recorded_agent_model": "tokenpilot/gpt-5.4-mini",
+        "recorded_judge_model": null,
+        "task_json_pointer": "/tasks/34",
+        "grading_run_json_pointer": "/tasks/34/grading/runs/0",
+        "task_sha256": "bef6e390b2dd17be448f95a255eb2c16dae414df6d4f967bc220592bd614aca6",
+        "historical_sources": [
+          {
+            "path": "experiments/pinchbench/dataset/tasks/task_k8s_debugging.md",
+            "lines": [
+              "5-10",
+              "48-212"
+            ],
+            "sha256": "48fb418ea12b3777ae15a89a920a7e285b29ec43cd7285709cf6605ca8f81c24"
+          },
+          {
+            "path": "experiments/pinchbench/dataset/scripts/lib_agent.py",
+            "lines": [
+              "588-603"
+            ],
+            "sha256": "59372261855e5610322732d332b65bd66efa2e49e4d391056f07daa1189d2a02"
+          },
+          {
+            "path": "experiments/pinchbench/dataset/scripts/lib_grading.py",
+            "lines": [
+              "57-61",
+              "140-198",
+              "371-375"
+            ],
+            "sha256": "5559b4b24f956a326f3691a82e1e7a179d0dfc169e5f51b678900941f51ecb06"
+          }
+        ],
+        "public_task_spec_identical_to_historical_file": "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/tasks/task_k8s_debugging.md",
+        "public_code_examples": [
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_agent.py#L722-L738",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L215-L233",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L411-L415",
+          "https://github.com/Xubqpanda/TokenPilot/blob/8652160939bea2d6afaa2367c6f662c58ce91b0f/benchmarks/pinchbench/dataset/scripts/lib_grading.py#L97-L101"
+        ],
+        "benchmark_fixture_commit": "0347a7f1736a9c33b5fe831e27d1d6ee9b576221",
+        "starter_files": [
+          {
+            "asset": "broken_k8s_deployment.yml",
+            "destination": "deployment.yml",
+            "sha256": "1d84cbe9b593764bd2c3d016dd3e36f3bf8104c176d6d3e0057df63e9b2542b1",
+            "url": "https://github.com/pinchbench/skill/blob/0347a7f1736a9c33b5fe831e27d1d6ee9b576221/assets/broken_k8s_deployment.yml"
+          }
+        ]
+      },
+      "execution": {
+        "status": "success",
+        "timed_out": false,
+        "call_counts": {
+          "llm_calls": 1,
+          "tool_calls": 0,
+          "guard_triggered": false
+        },
+        "transcript_entries": 6,
+        "agent_stop_reasons": [
+          "error"
+        ],
+        "http_status": 404,
+        "assistant_content_items": 0,
+        "usage_available": false
+      },
+      "archived_grading": {
+        "grading_type": "automated",
+        "score": 0.3333333333333333,
+        "max_score": 1.0,
+        "breakdown": {
+          "file_exists": 1.0,
+          "valid_yaml": 1.0,
+          "selector_matches_labels": 0.0,
+          "memory_limit_valid": 0.0,
+          "secret_reference_used": 0.0,
+          "service_targetport_correct": 0.0
+        },
+        "passed": false,
+        "failure_modes": [
+          "low_score"
+        ],
+        "mean": 0.3333333333333333
+      },
+      "successful_completion_verified": false,
+      "replacement_score": null,
+      "starter_file_check": {
+        "positive_components": [
+          "file_exists",
+          "valid_yaml"
+        ],
+        "points": 2.0,
+        "components": 6,
+        "score": 0.3333333333333333
+      },
+      "assessment": {
+        "mechanism": "The supplied deployment file exists and parses as YAML. All four checks for Kubernetes fixes scored zero.",
+        "limits": "Unmodified starter files reproduce the recorded component scores. These checks do not establish that the model completed the requested edits."
+      }
+    }
+  ]
+}

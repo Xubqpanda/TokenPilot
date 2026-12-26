@@ -1,0 +1,15 @@
+benchmark,mode,filename,tasks,sha256,url
+PinchBench,isolated,pinchbench_isolated.json,123,ec5e6a1f023efa398686f03da48d70821eb420bf0a063bdadbf9d017d3a2ef51,https://drive.google.com/file/d/1l1zHXQmBlWy6euLr3joaBLe3efU-VugP/view
+Claw-Eval,isolated,summay.json,161,95afa985381671d63fccd3ef6e58f56c05e77456647b33c7e31d1cc3853fd8de,https://drive.google.com/file/d/1BAvnQ4lcEKbReXQEVA3WOH629PwY8jmK/view
+Claw-Eval,continuous,summary.json,161,9ca75c90ff45045134486cf19df3bcd2e9135f21de4329bfdab13fb4286b0ea1,https://drive.google.com/file/d/16sSlkDg9TuoNAfKEdNd4wXFzoCv19fzr/view
+PinchBench,continuous,10279_tokenpilot-gpt-5-4-mini.json,8,502d7d2c2b4a91da0f3a977b2e35760bee351be7a6e0c45dfb889b76a9030b65,https://drive.google.com/file/d/1RoYqkdTYeq89625C2LMlTEXpJRSzwhDq/view
+PinchBench,continuous,10280_tokenpilot-gpt-5-4-mini.json,12,c9b87fb28ff7d16d79e5fe1da799810bf2fb11dd23b65047bb10166c28bbdd7c,https://drive.google.com/file/d/1kG89IVMDStiZipET_D8pvqdkkns2IPdF/view
+PinchBench,continuous,10281_tokenpilot-gpt-5-4-mini.json,6,82ce4c34dcb0e32305cba51ed06ccec893d7183f3bf6ca8f3fac486b4b84194e,https://drive.google.com/file/d/11bZGIVVseC9JL9ByjIVgr4jR3BIUzPyC/view
+PinchBench,continuous,10282_tokenpilot-gpt-5-4-mini.json,14,8e5ce958d8b3b7223b8071acdfdef0ffc1287464e124995776b14fe92ab46bb5,https://drive.google.com/file/d/1PZix087oNKP5tO0HNt615vJQfgH--r2u/view
+PinchBench,continuous,10283_tokenpilot-gpt-5-4-mini.json,12,fd5c169e024162cb98aa19169ec75409d929e900e5f0cf1779a52f8be9a71552,https://drive.google.com/file/d/1TaBidpj8Y4EZBgO8LPOiugEMSC2uCMJX/view
+PinchBench,continuous,10284_tokenpilot-gpt-5-4-mini.json,26,f8d18ec4071ed409c154803d2b1d4e55ad2e3251040347cd4dfb2382c3dde882,https://drive.google.com/file/d/1iMIlp3mOszA0IahCjQH5r1FgJLvECsyh/view
+PinchBench,continuous,10285_tokenpilot-gpt-5-4-mini.json,6,c1759044ab45813a7fa72bed602feffbf81ec50766af8ceadd5d7c5ab626cd91,https://drive.google.com/file/d/1whrc25AHXTbujfQhoqMhdGhaLyh1lj59/view
+PinchBench,continuous,10286_tokenpilot-gpt-5-4-mini.json,28,f48954f3cf1e9baa1f803a5eefa1a294d8e8623727a72794c7ac49ce9657854e,https://drive.google.com/file/d/1q2I0Sv_r6lEACZyn2PT3ImntsPypVlkt/view
+PinchBench,continuous,10287_tokenpilot-gpt-5-4-mini.json,2,a443fd7141124e157b989f9f00afb3ca82e00d53f392ff4606ee20204870f3ae,https://drive.google.com/file/d/1DjWUW15JUhUAEIWJI78szRVLtMmP6dWT/view
+PinchBench,continuous,10288_tokenpilot-gpt-5-4-mini.json,6,bc397a63a83fcd11b64213cf03f2ff628f74b243fa939c3b3f77c84b67fc45a0,https://drive.google.com/file/d/1-Y9sb9PH9YMUQNmL_e-K4SaJZv_T-0ht/view
+PinchBench,continuous,10289_tokenpilot-gpt-5-4-mini.json,3,9656188092a2bba2f5f57685b3aa7819a1ffa148cac7dc58e27d5448b43e2f96,https://drive.google.com/file/d/1nNb5CpYoKrlqFxIcS5Dsycrs5iB-R2s1/view
